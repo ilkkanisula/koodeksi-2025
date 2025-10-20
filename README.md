@@ -1,38 +1,93 @@
-# sv
+# Koodeksi 2025
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+SvelteKit 5 homepage for [Koodeksi.fi](https://koodeksi.fi) with AI-powered customer chatbot functionality.
 
-## Creating a project
+## Features
 
-If you're seeing this, you've probably already done this step. Congrats!
+- 🚀 Latest SvelteKit 5 with Svelte 5 runes
+- 🎨 Tailwind CSS v4 with custom brand colors
+- 🔗 Backend API integration (my-backend)
+- 🤖 AI chatbot support (coming soon)
+- 🌐 Netlify deployment with auto-deploy from main
+- 📱 Responsive design with gradient effects
 
-```sh
-# create a new project in the current directory
-npx sv create
+## Quick Start
 
-# create a new project in my-app
-npx sv create my-app
-```
+```bash
+# Install dependencies
+npm install
 
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
+# Start development server
 npm run dev
 
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
+# Type checking
+npm run check
 
-## Building
-
-To create a production version of your app:
-
-```sh
+# Build for production
 npm run build
+
+# Preview production build
+npm run preview
 ```
 
-You can preview the production build with `npm run preview`.
+## Development
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+### Local Backend Development
+
+```bash
+# Use local backend instead of production
+echo "KOODEKSI_API_URL=http://127.0.0.1:8000" > .env
+npm run dev
+```
+
+### Environment Variables
+
+Copy `.env.example` to `.env` and configure:
+
+```env
+KOODEKSI_API_URL=https://my-backend-still-thunder-9705.fly.dev  # or http://127.0.0.1:8000
+```
+
+## Deployment
+
+Deploys automatically to Netlify from `main` branch:
+- Domain: `koodeksi.fi`
+- Site ID: `0465703d-9cc4-4c42-b2d9-a7fd9766c873`
+
+Set environment variables in Netlify dashboard.
+
+## Project Structure
+
+```
+koodeksi-2025/
+├── src/
+│   ├── routes/              # SvelteKit routes
+│   │   ├── +page.svelte    # Homepage
+│   │   └── +layout.svelte  # Root layout
+│   ├── lib/                 # Shared components
+│   └── app.css             # Tailwind + theme
+├── static/                  # Static assets
+└── netlify.toml            # Netlify config
+```
+
+## Tech Stack
+
+- **Framework**: SvelteKit 5.43.2
+- **UI**: Svelte 5.39.5
+- **Styling**: Tailwind CSS 4.1.14
+- **Fonts**: Montserrat, Lato
+- **Deployment**: Netlify
+- **Backend**: FastAPI (my-backend)
+
+## Related Projects
+
+- Backend API: [my-backend](../my-backend/)
+- Original design: [koodeksi2023](https://github.com/ilkkanisula/koodeksi2023)
+
+## Documentation
+
+See [CLAUDE.md](./CLAUDE.md) for detailed development documentation.
+
+## License
+
+© Koodeksi 2025 - Y-tunnus 2693033-7
